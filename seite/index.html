@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Powdertag</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Powdertag"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1557d0">
+<style>
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(barlow-500.woff2)}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-600.woff2)}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(barlow-700.woff2)}
+html{-webkit-text-size-adjust:100%}button,summary{-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1428);--ink:light-dark(#101b33,#eef3ff);--soft:light-dark(#4b5876,#a9b6d6);--line:light-dark(#d9dfec,#26355a);--sky:light-dark(#1557d0,#123c96);--hot:light-dark(#d81e3f,#ff5c77);--fill:light-dark(#1557d0,#7ba6ff);--zone:light-dark(#eef3fd,#13203f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+header{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+header .in{padding-block:20px 150px;position:relative;z-index:1}
+header svg{position:absolute;inset:auto 0 0;width:100%;height:170px;display:block}
+header p{margin:0;max-width:52ch}h1{font-size:clamp(34px,9vw,50px);line-height:1.05;font-weight:700;margin:6px 0 10px}
+#ww{margin-top:8px}.kz{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}.kz b{font-size:24px;font-weight:700;margin-inline-end:5px}
+h2{font-size:21px;line-height:1.2;margin:26px 0 10px}
+.tage{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:18px}
+.tage button{font:inherit;font-size:14px;color:inherit;background:var(--zone);border:2px solid transparent;border-radius:8px;padding:6px 0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;line-height:1.25}
+.tage button[aria-pressed=true]{border-color:var(--hot)}
+.tage i{width:16px;background:var(--fill);border-radius:3px 3px 0 0;margin-bottom:4px;min-height:2px}
+.tage s{text-decoration:none;width:9px;height:9px;border-radius:50%;margin-top:4px;border:2px solid var(--soft)}
+.tage s.leer{visibility:hidden}.tage s.frei{background:var(--fill);border-color:var(--fill)}.tage s.voll{background:var(--hot);border-color:var(--hot);border-radius:2px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.kal{margin:10px 0 0;color:var(--soft)}.kal b{color:var(--ink)}
+label,.lb{display:flex;justify-content:space-between;margin-top:20px;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
+#gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}#gr button{font:inherit;font-weight:600;color:inherit;background:var(--zone);border:2px solid transparent;border-radius:8px;min-height:48px;padding:4px;cursor:pointer}#gr button[aria-pressed=true]{border-color:var(--hot)}
+ol{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;align-items:center}
+summary::-webkit-details-marker{display:none}
+.pt{font-size:26px;font-weight:700;line-height:1;grid-row:span 2}.nm{font-size:18px;font-weight:600;line-height:1.2}.zeit{color:var(--soft)}
+.gr{grid-column:2/-1;color:var(--soft);font-size:15px;line-height:1.35}
+.det{padding:0 0 16px 56px}.det div{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.det u{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.det u::before{content:"";display:block;height:100%;width:var(--w);background:var(--fill)}
+.det p{margin:8px 0;font-size:15px}a{color:inherit;text-underline-offset:3px}.det a,.knopf{display:inline-block;padding:10px 0;margin-inline-end:18px;font-weight:600}
+.warn{color:var(--hot);font-weight:600}
+footer{background:var(--zone);margin-top:30px;padding-block:20px calc(40px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}footer p{margin:0 0 8px}
+.schalter{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-block:calc(12px + env(safe-area-inset-top)) 0!important}.schalter button{font:inherit;font-weight:600;color:#fff;background:#0003;border:2px solid #fff6;border-radius:8px;min-height:46px}.schalter button[aria-pressed=true]{background:#fff;color:#123c96;border-color:#fff}
+body[data-m=flug] .ski,body:not([data-m=flug]) .flug{display:none}:root{--z0:light-dark(#0b7a3b,#4fd08a);--z1:light-dark(#9a5b00,#ffc04d);--z2:light-dark(#c2183a,#ff6d83)}.z0{color:var(--z0)}.z1{color:var(--z1)}.z2{color:var(--z2)}
+body[data-m=flug] header{background:light-dark(#0a6878,#0a4250)}header .in.flug{padding-block:20px 215px}header svg.flug{height:210px}
+.ft{grid-template-columns:repeat(3,minmax(0,1fr))}.ft button{min-height:88px;justify-content:center}.ft b{font-size:24px;line-height:1.1}.ft small{color:var(--soft)}.fdet{padding:0 0 16px}.fdet h3{font-size:16px;margin:14px 0 6px}.fdet p{margin:8px 0;font-size:15px}.fdet a{display:inline-block;padding:10px 0;margin-inline-end:18px;font-weight:600}
+.std{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:3px}.std span{display:flex;flex-direction:column;align-items:center;background:var(--zone);border-radius:6px;padding:4px 0;font-size:13px;line-height:1.3;border-bottom:4px solid var(--line)}.std i,.std em{font-style:normal}.std i{font-size:16px}.a0 i{color:var(--z0)}.a1 i{color:var(--z1)}.a2 i{color:var(--z2)}.std .a0{border-color:var(--z0)}.std .a1{border-color:var(--z1)}.std .a2{border-color:var(--z2)}.leg{color:var(--soft)}
+</style></head><body>
+<header><div class="in schalter" id="modus" role="group" aria-label="Sportart"><button data-m="ski" aria-pressed="true">Powder</button><button data-m="flug" aria-pressed="false">Gleitschirm</button></div>
+<div class="in flug"><p id="fvor">Gleitschirm</p><h1 id="ftitel">Daten laden</h1><p id="fgrund"></p><p id="fw"></p><div class="kz" id="fkz"></div></div><div class="in ski"><p id="vor">Bester Skitag in den nächsten 8 Tagen</p><h1 id="titel">Daten laden</h1><p id="grund"></p><p id="ww"></p><div class="kz" id="kz"></div></div>
+<svg class="flug" viewBox="0 0 390 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 128 22 92 40 112 62 70 84 108 104 66 128 106 150 62 174 104 196 68 220 106 244 72 266 108 290 80 316 114 344 90 390 126V210H0Z" fill="#fff" opacity=".28"/>
+<path d="M0 142C60 122 110 128 170 138S300 130 390 146V210H0Z" fill="#2f8f6b"/>
+<path d="M0 158H390V190H0Z" fill="#8fd6de"/><path d="M60 166H150M210 172H330M110 178H190" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+<path d="M0 118C46 126 92 150 128 184L150 210H0Z" fill="#1d6b45"/><path d="M390 132C346 142 300 160 268 188L250 210H390Z" fill="#247a50"/>
+<path d="M14 150 20 130 26 150ZM30 160 37 137 44 160ZM352 166 358 146 364 166ZM368 162 375 139 382 162Z" fill="#0c3a2a"/>
+<path d="M0 196C90 180 180 204 270 194S360 190 390 194V211H0Z" fill="var(--bg)"/>
+<g transform="translate(268 62) rotate(-7)"><path d="M-40 0C-30-24 30-24 40 0 28-9-28-9-40 0Z" fill="#ffb52e"/><path d="M-14-17C-6-19 6-19 14-17L11-7C5-8-5-8-11-7Z" fill="#d81e3f"/><path d="M-38 0 0 42 38 0M-20-6 0 42 20-6" fill="none" stroke="#fff" stroke-width=".9" opacity=".85"/><circle cy="41" r="3.2" fill="#fff"/><path d="M-3 44H4L13 49 12 52 1 51Z" fill="#fff"/></g></svg>
+<svg class="ski" viewBox="0 0 760 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 90 62 150 92 260 18 340 84 420 48 520 108 620 34 700 88 760 60V170H0Z" fill="#fff" opacity=".3"/><path d="M0 150 110 96 210 138 330 70 430 128 540 88 650 142 760 104V171H0Z" fill="#fff" opacity=".55"/><path d="M0 162Q180 128 380 150T760 140V171H0Z" style="fill:var(--bg)"/><path d="M40 160l9-26 9 26zM62 158l12-36 12 36zM88 158l8-22 8 22zM640 150l11-34 11 34zM664 150l8-24 8 24zM690 149l13-40 13 40zM720 148l8-24 8 24z" fill="#0b2f3a"/><path d="M330 82Q300 104 345 116T340 148" fill="none" stroke="#d81e3f" stroke-width="3"/></svg></header>
+<main class="in flug"><div class="tage ft" id="ftage"></div><p class="kal" id="flive"></p>
+<label for="fr"><span>Fahrzeit, höchstens</span><span id="frt"></span></label><input type="range" id="fr" min="15" max="190" step="5" value="90">
+<h2 id="flt"></h2><ol id="fliste"></ol></main>
+<main class="in ski">
+<div class="tage" id="tage"></div>
+<p class="kal" id="kal"></p>
+<label for="radius"><span>Fahrzeit, höchstens</span><span id="rt"></span></label>
+<input type="range" id="radius" min="15" max="180" step="5" value="120">
+<div class="lb"><span id="gl">Grösse in Pistenkilometern</span><span id="gt"></span></div>
+<div id="gr" role="group" aria-labelledby="gl"><button data-k="0">bis 30</button><button data-k="1">31 bis 80</button><button data-k="2">über 80</button></div>
+<h2 id="lt"></h2><ol id="liste"></ol>
+</main>
+<footer class="flug"><div class="in"><p id="fstand"></p>
+<p><b class="warn">Entscheidungshilfe, keine Flugfreigabe.</b> Die App kennt keine örtlichen Rotoren, keine Luftraumsperren und keine Startverbote. Vor jedem Start Wind am Platz, Messwerte, Luftraum und Clubregeln prüfen.</p>
+<p>Rot, sobald ein Kriterium überschritten ist: Wind auf Starthöhe 25 km/h, Böen 35, Höhenwind 40, Rückenwind ab 12, Temperaturgradient 0,9 °C pro 100 m, Föhndruck 4 hPa, dazu Regen, Gewitter, Lee und Wolken. Es zählt immer das schlechtere von zwei Modellen.</p>
+<p>Prüfung an 85 Tagen (5.10. bis 28.12.2026) und 9 Bergstationen von MeteoSchweiz: Nach den Windgrenzen für Grün hatten 6 % der Stunden am selben Tag und 9 % am Folgetag gemessene Böen ab 30 km/h, ab 40 km/h waren es 1 % und 2 %. Föhn in Altdorf wurde zu 98 % und 94 % erkannt. Lee, Gradient und Sommer sind nicht an Messungen geprüft.</p>
+<p>Tag 3 ist eine Tendenz und wird nie grün. Weiter voraus war der Wind zu ungenau.</p>
+<p><a href="https://www.meteoschweiz.admin.ch/service-und-publikationen/applikationen/messwerte-und-messnetze.html">Messwerte MeteoSchweiz</a>, <a href="https://www.skybriefing.com/de/dabs">Luftraum DABS</a>, <a href="https://www.shv-fsvl.ch/">SHV</a></p>
+<p>Quellen: Open-Meteo (CC BY 4.0), DWD, Météo-France, MeteoSchweiz. Grenzen nach SHV und DHV. Startplätze: DHV-Geländedatenbank, SHV, Vol Liber Grischun, air-davos, elsensohn.ch, paragliding365. Fahrzeiten sind Schätzungen.</p></div></footer>
+<footer class="ski"><div class="in"><p id="stand"></p>
+<p>Punkte von 0 bis 100: Powder 55, wenig Leute 25, Sicht 20. Ohne Sonne zählt der Wald. Eine hohe Punktzahl sagt nichts über die Sicherheit abseits der Piste.</p>
+<p>Powder ist stündlich gerechnet: Schnee setzt sich, Wind presst und verfrachtet ihn, Sonne und feuchte Wärme nässen ihn, Frost macht daraus Harsch, Spuren zerfahren ihn. Die Zahlenwerte sind gesetzt und noch nicht an echten Skitagen geeicht.</p>
+<p>Arbeitstage zählen beim Vorschlag für den besten Tag 8 Punkte weniger. </p>
+<p>Pistenkilometer: bergfex, Stand 28.12.2026. Braunwald von schneehoehen.de, Feldberg von hochschwarzwald.de. Es zählen die Angaben der Gebiete, nicht die offenen Pisten.</p>
+<p>Fahrzeit, Waldanteil und üblicher Andrang sind Schätzungen. Betrieb der Bahnen und Strassenzustand sind nicht geprüft.</p>
+<p><a href="https://whiterisk.ch/de/conditions">Lawinenbulletin Schweiz (SLF)</a>, <a href="https://www.avalanches.org/">Lawinenwarnung Österreich (EAWS)</a></p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dat=s=>new Date(s+'T12:00:00'),f=(s,o)=>dat(s).toLocaleDateString('de-CH',o);
+const FEIER=['2027-01-01','2027-01-02','2027-03-26','2027-03-29','2027-05-06','2027-05-17'];
+const FERIEN=[['2026-12-19','2027-01-03'],['2027-01-30','2027-02-28']];
+const klemm=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let G=[],W=[],M={},tag=null,wahl=false,offen=null;
+let gr=[];// gewählte Grössen, leer heisst alle
+try{$('radius').value=localStorage.getItem('radius')||120;gr=(localStorage.getItem('groesse')||'').split('').filter(k=>'012'.includes(k))}catch{}
+const kl=g=>Math.round(g.km)<=30?'0':g.km<=80?'1':'2',km=g=>`${Math.round(g.km)} km`;
+const andrang=(g,t)=>{const w=dat(t).getDay(),v=w%6===0||FEIER.includes(t),s=FERIEN.some(([a,b])=>t>=a&&t<=b);return klemm((g.l-1)*.3+(v?.3:0)+(s?.15:0))};
+function werte(g,w){
+  // weiche Auflage aus der Schneesimulation (schnee.py): die bessere Hangseite zählt mehr
+  const hi=Math.max(w.pn,w.ps),lo=Math.min(w.pn,w.ps),harsch=(w.pn>=w.ps?w.hn:w.hs)&&hi<20;
+  let p=klemm((.7*hi+.3*lo)/25);
+  if(harsch)p*=.8;p*=1-Math.min(.6,w.alt*[0,.04,.08,.13][g.l]);p*=1+.06*w.gang;
+  if(w.regen>1)p*=.4;else if(w.nassn&&w.nassn<=11)p*=.6;
+  const firn=w.t.slice(5,7)>='03'&&w.t.slice(5,7)<'07'&&hi<8&&w.nacht<-2&&w.sonne>=4&&w.nasss;if(firn)p=Math.max(p,.5);
+  p=klemm(p);
+  const wald=g.w/3*.9*(w.wind>90?.7:1),sonne=klemm(w.sonne/5),s=Math.max(sonne,wald),r=1-andrang(g,w.t);
+  let x=55*p+25*r+20*s;if(w.tiefe!=null)x*=w.tiefe<20?.3:w.tiefe<45?.7:1;
+  x*=w.wind>90?.5:w.wind>70?.8:1;x*=w.ln>=4?.5:w.ln===3?.9:w.krit?.95:1;
+  return{g,w,p,s,r,hi,harsch,firn,x:Math.round(x)}}
+const wo=o=>{const w=o.w,wi=w.wind>45||w.boe3>65;
+  if(o.firn)return'Sonnenhänge';if(o.hi<4)return'Pisten';
+  let a=w.ps>.75*w.pn?'alle Hangseiten':'Schattenhänge';
+  if(o.g.w>=2&&(wi||w.sonne<2))a=(a==='Schattenhänge'?'schattiger ':'')+'Wald';else if(wi)a+=', windgeschützte Mulden';return a[0].toUpperCase()+a.slice(1)};
+const wann=o=>{const w=o.w;
+  if(o.firn)return`ab ${Math.max(10,w.nasss)} Uhr, wenn der Firn auftaut`;
+  if(o.hi<4)return w.nasss&&w.nasss<13?'früh, bevor die Pisten weich werden':'ganzer Tag';
+  if(w.nassn)return w.nassn<=9?'der Schnee ist schon feucht':`vor ${w.nassn} Uhr, danach wird es feucht`;
+  if(w.tag>=8)return'den ganzen Tag, es schneit nach';
+  if(w.nasss&&w.ps>.75*w.pn)return`Sonnenhänge vor ${w.nasss} Uhr, danach Schatten`;
+  if(w.alt===0)return'ab der ersten Bahn, bevor verspurt ist';return'ganzer Tag'};
+const warum=o=>{const w=o.w,a=[];
+  if(w.boe3>65)a.push(`Böen bis ${Math.round(w.boe3)} km/h haben Schnee verfrachtet und gepresst.`);
+  if(w.hs&&w.ps<.75*w.pn)a.push(w.ps<8?'Sonnenhänge sind verharscht.':`Am Sonnenhang liegt Harsch unter ${Math.round(w.ps)} cm weichem Schnee.`);
+  if(o.harsch)a.push('Unter der dünnen Auflage liegt Harsch.');
+  if(w.gang>0)a.push('Es wurde beim Schneien kälter: leichter Schnee liegt obenauf.');if(w.gang<0)a.push('Es wurde beim Schneien wärmer: schwerer Schnee liegt obenauf.');
+  if(w.alt>=2&&o.hi>=4)a.push(`Letzter ergiebiger Schneefall vor ${w.alt>5?'mehr als 5':w.alt} Tagen, vieles ist verspurt.`);
+  if(w.regen>1)a.push('Regen durchnässt den Schnee.');if(w.wind>70)a.push(`Böen bis ${Math.round(w.wind)} km/h am Tag: Bahnen können stehen.`);
+  return a.join(' ')};
+const rang=t=>W.filter(w=>w.t===t).map(w=>[G.find(g=>g.id===w.g),w]).filter(([g])=>g&&g.min<=+$('radius').value&&(!gr.length||gr.includes(kl(g)))).map(a=>werte(...a)).sort((a,b)=>b.x-a.x||a.g.min-b.g.min);
+function tagInfo(t){const we=dat(t).getDay()%6===0||FEIER.includes(t);return{abzug:we?0:8,c:'leer',text:we?'Wochenende oder Feiertag':'Arbeitstag'}}
+const grund=o=>{const w=o.w,a=[];
+  a.push(o.firn?'Firn möglich':o.hi>=4?`${Math.round(o.hi)} cm weicher Schnee`:'kein Powder');
+  a.push(w.sonne>=3?`${Math.round(w.sonne)} Std. Sonne`:o.g.w>=2?'wenig Sonne, Wald vorhanden':'wenig Sonne, wenig Wald');
+  a.push(o.r>.7?'ruhig':o.r>.45?'mittlerer Andrang':'viele Leute');
+  if(w.wind>70)a.push('Bahnen wegen Wind unsicher');return a.join(', ')};
+const zeit=m=>m<60?m+' Min.':`${Math.floor(m/60)} Std.${m%60?' '+m%60:''}`;
+function zeichne(){
+  if(!W.length)return;
+  $('rt').textContent=zeit(+$('radius').value);
+  $('gt').textContent=gr.length&&gr.length<3?'':'alle';for(const b of $('gr').children)b.ariaPressed=gr.includes(b.dataset.k);
+  const heute=iso(new Date()),tage=[...new Set(W.map(w=>w.t))].filter(t=>t>=heute).sort().slice(0,8);
+  if(!tage.length){$('titel').textContent='Daten veraltet';$('grund').textContent='Die Prognose muss neu geladen werden.';$('tage').innerHTML=$('liste').innerHTML=$('kz').innerHTML='';return}
+  const T=tage.map(t=>({t,r:rang(t),i:tagInfo(t)})),best=T.filter(x=>x.r.length&&(x.t>heute||new Date().getHours()<9)).sort((a,b)=>b.r[0].x-b.i.abzug-(a.r[0].x-a.i.abzug))[0];
+  if(!wahl||!tage.includes(tag))tag=best?.t||tage[0];
+  const A=T.find(x=>x.t===tag),o=A.r[0],ist=best&&best.t===tag;
+  $('vor').textContent=ist?'Bester Skitag in den nächsten 8 Tagen':'Bestes Gebiet an diesem Tag';
+  $('titel').textContent=o?`${f(tag,{weekday:'long'})}: ${o.g.n}`:'Kein passendes Gebiet';
+  $('grund').textContent=o?grund(o)+'.':'Fahrzeit oder Grösse ändern.';
+  $('ww').innerHTML=o?`<b>Wo:</b> ${esc(wo(o))}<br><b>Wann:</b> ${esc(wann(o))}${o.w.ln>=3||o.w.krit||o.w.schoen?'<br><b>Lawinen:</b> abseits der Piste heikel, zuerst Bulletin lesen':''}`:'';
+  $('kz').innerHTML=o?`<span><b>${Math.round(o.hi)} cm</b>weicher Schnee</span><span><b>${zeit(o.g.min)}</b>Fahrt</span><span><b>${km(o.g)}</b>Pisten</span><span><b>${o.x}</b>Punkte</span>`:'';
+  $('tage').innerHTML=T.map(x=>`<button data-t="${x.t}" aria-pressed="${x.t===tag}" aria-label="${f(x.t,{weekday:'long',day:'numeric',month:'long'})}, ${x.r[0]?.x??0} Punkte, ${esc(x.i.text)}"><i style="height:${(x.r[0]?.x??0)*.42}px"></i><b>${x.r[0]?.x??'–'}</b>${f(x.t,{weekday:'short'}).replace('.','')}<span>${dat(x.t).getDate()}.</span><s class="${x.i.c}"></s></button>`).join('');
+  $('kal').innerHTML=`<b>${f(tag,{weekday:'long',day:'numeric',month:'long'})}:</b> ${esc(A.i.text)}`;
+  $('lt').textContent=`${A.r.length} Gebiete, ${f(tag,{weekday:'long'})}`;
+  $('liste').innerHTML=A.r.map(o=>{const n=encodeURIComponent(o.g.n),w=o.w,d=tag.replace(/-/g,'');return`<li><details data-g="${esc(o.g.id)}"${offen===o.g.id?' open':''}><summary><span class="pt">${o.x}</span><span class="nm">${esc(o.g.n)}</span><span class="zeit">${zeit(o.g.min)}</span><span class="gr">${km(o.g)} Pisten, ${esc(grund(o))}</span></summary><div class="det">
+  ${[['Powder',o.p],['Ruhe',o.r],['Sicht',o.s]].map(([a,b])=>`<div><span>${a}</span><u style="--w:${b*100}%"></u><span>${Math.round(b*100)}</span></div>`).join('')}
+  <p><b>Wo:</b> ${esc(wo(o))}<br><b>Wann:</b> ${esc(wann(o))}</p>${warum(o)?`<p>${esc(warum(o))}</p>`:''}
+  <p>Weiche Auflage: Schattenhang ${Math.round(w.pn)} cm, Sonnenhang ${Math.round(w.ps)} cm. Neuschnee ${Math.round(w.s24)} cm bis zum Morgen, ${Math.round(w.s72)} cm in 3 Tagen${w.tag>=2?`, ${Math.round(w.tag)} cm tagsüber`:''}. ${w.tiefe!=null?`Schneehöhe ${esc(w.tiefe)} cm. `:''}Böen bis ${Math.round(w.wind)} km/h, Höchstwert ${Math.round(w.tmax)} °C auf ${esc(o.g.h)} m.${o.g.v?` Die ${km(o.g)} Pisten gelten für den ganzen Verbund.`:''}</p>
+  ${w.stn?`<p>Gemessen: ${esc(w.stn)}.</p>`:''}${w.law?`<p class="warn">Lawinengefahr laut SLF: ${esc(w.law)}.</p>`:`<p>${/ (AT|DE)$/.test(o.g.n)?'Lawinenbulletin des Gebiets selbst prüfen.':'Lawinenstufe für diesen Tag noch nicht bekannt, am Vorabend ab 17 Uhr im SLF-Bulletin prüfen.'}</p>`}${w.krit||w.schoen?`<p class="warn">${w.krit?'Kritische Neuschneemenge nach Faustregel erreicht. ':''}${w.schoen?'Erster schöner Tag nach Schneefall: erfahrungsgemäss viele Lawinenunfälle.':''}</p>`:''}
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Skigebiet+${n}">Route</a><a href="https://www.google.com/search?q=${n}+Schneebericht+offene+Anlagen">Schneebericht</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Skitag+${n}&dates=${d}T070000/${d}T170000&ctz=Europe/Zurich">In Kalender</a></div></details></li>`}).join('')||'<li><p>Kein Gebiet mit dieser Fahrzeit und Grösse.</p></li>';
+  const alt=(Date.now()-new Date(M.stand))/36e5;
+  $('stand').innerHTML=`<b class="${alt>30?'warn':''}">Wetterdaten vom ${new Date(M.stand).toLocaleString('de-CH',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}${alt>30?', veraltet':''}.</b> ${esc(M.quelle)}`}
+$('radius').oninput=()=>{try{localStorage.setItem('radius',$('radius').value)}catch{}zeichne()};
+$('gr').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;gr=gr.includes(k)?gr.filter(x=>x!==k):[...gr,k];try{localStorage.setItem('groesse',gr.join(''))}catch{}zeichne()};
+$('tage').onclick=e=>{const b=e.target.closest('button');if(b){tag=b.dataset.t;wahl=true;offen=null;zeichne();$('tage').querySelector('[aria-pressed=true]')?.focus()}};
+$('liste').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(e.target.open)offen=g;else if(offen===g)offen=null},true);
+let geladen=0;
+async function lade(){try{
+  const [g,w]=await Promise.all(['gebiete.json','wetter.json'].map(async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()}));
+  M=w.shift();G=g;W=w;geladen=Date.now();zeichne()}catch{if(!W.length){$('titel').textContent='Keine Wetterdaten';$('grund').textContent='Empfang prüfen und die App neu öffnen.'}}}
+lade();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-geladen>18e5)lade()});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}</script><script src="flug.js"></script></body></html>

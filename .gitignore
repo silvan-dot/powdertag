@@ -1,0 +1,5 @@
+__pycache__/
+/wetter.json
+/flug.json
+/seite/flug.json
+.gitter_*
