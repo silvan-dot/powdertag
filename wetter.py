@@ -50,10 +50,10 @@ def lies(a):
         except Exception:
             if versuch == 2: raise
             time.sleep(2)
-teile = [range(k, len(G), 8) for k in range(8)]
+teile = [range(k, len(G), 16) for k in range(16)]
 jobs = [(m, None, 0, t) for m in MODELL for t in teile]
 jobs += [(m, v, c, t) for m, (_, n, V) in MODELL.items() for v in V for c in range(A//n, (B-1)//n+1) for t in teile]
-with ThreadPoolExecutor(40) as ex: list(ex.map(lies, jobs))
+with ThreadPoolExecutor(64) as ex: list(ex.map(lies, jobs))
 
 def hole(u): return json.load(urllib.request.urlopen(u, timeout=40))
 fehlt = []
@@ -63,7 +63,7 @@ try:
     for x in hole("https://measurement-api.slf.ch/public/api/imis/daily-snow?period_in_days=7"):
         mess.setdefault(x["station_code"], {})[x["measure_date"][:10]] = x
 except Exception as e: S, mess = [], {}; fehlt.append("SLF-Messungen"); print("SLF Messung:", e, file=sys.stderr)
-try: L = hole("https://aws.slf.ch/api/bulletin/caaml/de/geojson")["features"]
+try: L = hole("https://aws.slf.ch/api/bulletin/caaml/v4/de/geojson")["features"]
 except Exception as e: L = []; fehlt.append("Lawinenbulletin"); print("Bulletin:", e, file=sys.stderr)
 
 def drin(lon, lat, g):
@@ -77,9 +77,9 @@ STUFE = {"low": (1, "gering"), "moderate": (2, "mässig"), "considerable": (3, "
 def lawine(g):
     for f in L:
         if drin(g["lon"], g["lat"], f["geometry"]):
-            p = f["properties"]; r = [STUFE[x["mainValue"]] for x in p["dangerRatings"] if x["mainValue"] in STUFE]
-            z = p["validTime"]
+            p = f["properties"]; r = [STUFE[x["mainValue"]] for x in p.get("dangerRatings") or [] if x["mainValue"] in STUFE]
             if r:
+                z = p["validTime"]
                 art = {"wind_slab": "Triebschnee", "new_snow": "Neuschnee", "persistent_weak_layers": "Altschnee", "wet_snow": "Nassschnee", "gliding_snow": "Gleitschnee"}
                 pr = []
                 for q in p.get("avalancheProblems", []):
@@ -155,7 +155,7 @@ for i, g in enumerate(G):
         if ltag == d: z["law"], z["ln"] = ltxt, lnr
         aus.append(z)
 if len(aus) < .8*len(G)*TAGE: sys.exit(f"Zu wenig Daten: {len(aus)} Zeilen. wetter.json bleibt unverändert.")
-q = "Prognose: ICON-CH2 von MeteoSchweiz, ab Tag 5 oder 6 ECMWF, via Open-Meteo (CC BY 4.0). Schneehöhen in der Schweiz: SLF. Vorarlberg und Schwarzwald: Modellwerte."
+q = "Prognose: ICON-CH2 von MeteoSchweiz, ab Tag 5 oder 6 ECMWF, via Open-Meteo (CC BY 4.0). Schneehöhen in der Schweiz: SLF. Vorarlberg, Allgäu und Schwarzwald: Modellwerte."
 if fehlt: q += " Fehlt heute: " + ", ".join(fehlt) + "."
 with open(f"{ORT}/wetter.json", "w", encoding="utf-8") as f:
     f.write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in [dict(stand=D.datetime.now(D.timezone.utc).isoformat(timespec="seconds"), quelle=q)]+aus) + "\n]\n")

@@ -5,5 +5,5 @@ GitHub erneuert die Skidaten mehrmals täglich und die Flugdaten stündlich (`.g
 
 Modus Gleitschirm: `flug.py` bewertet jeden Startplatz stündlich. Entscheidungshilfe, keine Flugfreigabe. `flug.json` liegt nur auf der Website, nicht im Verlauf.
 
-Quellen: Open-Meteo (CC BY 4.0), MeteoSchweiz, ECMWF, SLF, Pistenkilometer von bergfex. Schrift Barlow (SIL Open Font License).
+Quellen: Open-Meteo (CC BY 4.0), MeteoSchweiz, ECMWF, SLF, Pistenkilometer von bergfex. Schrift Barlow (SIL Open Font License), Karte Leaflet (BSD 2), Höhen Mapzen/Tilezen, Seen und Grenzen Natural Earth.
 Eine hohe Punktzahl sagt nichts über die Sicherheit abseits der Piste.

@@ -2,4 +2,6 @@ __pycache__/
 /wetter.json
 /flug.json
 /seite/flug.json
+/neuschnee.json
+/seite/neuschnee.json
 .gitter_*

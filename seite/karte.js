@@ -1,0 +1,37 @@
+// Karte der Web-App: eigenes Reliefbild (relief.py), Neuschneeschicht (neuschnee.py), Gebiete zum Antippen.
+window.karte=(()=>{const L=window.L,BOX=[[46.25,7.45],[48.95,10.65]],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');if(!L)return{zeige(){},modus(){}};
+const STUFEN=[[1,'#b5e0f7'],[10,'#7fc3ef'],[20,'#469fe2'],[30,'#2673c8'],[40,'#3548ad'],[60,'#6532a0'],[80,'#96258c'],[100,'#c4195f']];
+const ORTE=[['Zürich',47.375,8.54],['Chur',46.85,9.53],['St. Gallen',47.424,9.377],['Luzern',47.05,8.306],['Bregenz',47.503,9.747],['Freiburg',47.996,7.85],['Bern',46.948,7.447],['Davos',46.803,9.837],['Kempten',47.726,10.316],['Ulm',48.4,9.99],['Interlaken',46.686,7.863]];
+let zeit='72';try{zeit=localStorage.getItem('neuschnee')??'72'}catch{}
+const box=document.createElement('div');box.innerHTML=`<div class="lb" id="klb"><span>Neuschnee auf der Karte</span></div><div id="kopt" role="group" aria-label="Neuschnee auf der Karte"><button data-n="24">24 Std.</button><button data-n="72">3 Tage</button><button data-n="">aus</button></div><div id="kbild" role="region" aria-label="Karte der Gebiete, gleiche Angaben wie in der Liste"></div>
+<div id="kleg" aria-hidden="true">${STUFEN.map(([a,f],i)=>`<span><i style="background:${f}"></i>${a}${i===7?' cm':''}</span>`).join('')}</div><p id="ktext"></p>`;
+const $=i=>box.querySelector('#'+i),letzte={},sicht={};let K=null,marken,namen,schicht=null,nah0=0,N=null,laedt=false,punkte=[],tag=null,modus=null;
+const jetzt=()=>document.body.dataset.m==='flug'?'flug':'ski';
+async function holen(){if(laedt||N&&Date.now()-N.z<18e5)return;laedt=true;try{const r=await fetch('neuschnee.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json(),b=new Image();b.src='data:image/png;base64,'+d.png;await b.decode();
+  const c=document.createElement('canvas');c.width=d.b;c.height=b.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const p=x.getImageData(0,0,d.b,b.height).data,w=new Float32Array(p.length/4);for(let i=0;i<w.length;i++)w[i]=p[i*4]/20;N={...d,w,z:Date.now()};schnee()}catch{N??=null}laedt=false;text()}
+const feld=()=>{if(!N||!zeit||!tag||modus!=='ski')return-1;const k=Math.round((new Date(tag+'T12:00')-new Date(N.ab+'T12:00'))/864e5);return k<0||k>=N.tage?-1:k+(zeit==='72'?N.tage:0)};
+function wert(k,x,y){const{b,h,w}=N;x=Math.max(0,Math.min(b-1.001,x-.5));y=Math.max(0,Math.min(h-1.001,y-.5));const i=x|0,j=y|0,u=x-i,v=y-j,o=(k*h+j)*b+i,q=(w[o]*(1-u)+w[o+1]*u)*(1-v)+(w[o+b]*(1-u)+w[o+b+1]*u)*v;return q*q}
+let bildVon='';function schnee(){if(!K)return;const k=feld(),id=k<0?'':N.stand+k;if(id===bildVon)return text();bildVon=id;schicht?.remove();schicht=null;if(k>=0){const f=6,c=document.createElement('canvas');c.width=N.b*f;c.height=N.h*f;const x=c.getContext('2d'),B=x.createImageData(c.width,c.height),F=STUFEN.map(([a,q])=>[a,...[1,3,5].map(i=>parseInt(q.slice(i,i+2),16))]);
+    for(let j=0,o=0;j<c.height;j++)for(let i=0;i<c.width;i++,o+=4){const cm=wert(k,(i+.5)/f,(j+.5)/f);let s=-1;while(s<7&&cm>=F[s+1][0])s++;if(s>=0){B.data[o]=F[s][1];B.data[o+1]=F[s][2];B.data[o+2]=F[s][3];B.data[o+3]=s?195:120}}
+    x.putImageData(B,0,0);schicht=L.imageOverlay(c.toDataURL(),BOX,{interactive:false}).addTo(K)}text()}
+function text(){for(const b of $('kopt').children)b.ariaPressed=b.dataset.n===zeit;$('kleg').style.visibility=feld()<0?'hidden':'';
+  const d=tag&&new Date(tag+'T12:00').toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'});
+  $('ktext').innerHTML=modus==='flug'?'Antippen zeigt das Gebiet. ● fliegbar, ▲ heikel, ✕ nicht fliegen.':(feld()>=0?`Neuschnee in ${zeit==='72'?'den 3 Tagen':'den 24 Stunden'} bis ${d}, 8 Uhr.${N.fehlt?' Heute ohne Abgleich mit Messungen.':''} `:zeit?(laedt?'Neuschnee wird geladen. ':'Für diesen Tag fehlt die Neuschneekarte. '):'')+'Zahl: Punkte. Grauer Punkt: ausserhalb deiner Filter. <a href="https://whiterisk.ch/de/conditions/snow-maps/new_snow">Neuschneekarte des SLF</a>'}
+function bauen(){K=L.map($('kbild'),{attributionControl:false,zoomSnap:.25,zoomDelta:1,maxZoom:11.5,maxBounds:BOX,maxBoundsViscosity:1,scrollWheelZoom:false,dragging:false,bounceAtZoomLimits:false});K.setView([47.1,9.2],8);
+  L.imageOverlay('karte.webp',BOX,{className:'krelief'}).addTo(K);namen=L.layerGroup().addTo(K);marken=L.layerGroup().addTo(K);
+  K.on('zoomend',()=>{K.getZoom()>nah0+.1?K.dragging.enable():K.dragging.disable();malen()});K.on('click',e=>tippen(e));
+  $('kbild').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const d=document.querySelector(`${modus==='flug'?'#fliste':'#liste'} details[data-g="${b.dataset.g}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}})}
+const R=L.CRS.EPSG3857,oy=()=>[R.project(L.latLng(BOX[1])),R.project(L.latLng(BOX[0]))];
+function tippen(e){let b=null,m=26;for(const p of punkte){const d=K.latLngToContainerPoint([p.lat,p.lon]).distanceTo(e.containerPoint)-(p.x<0?0:6);if(d<m){m=d;b=p}}
+  if(b)return L.popup({offset:[0,-8],maxWidth:240,autoPanPadding:[12,12]}).setLatLng([b.lat,b.lon]).setContent(`<b>${esc(b.n)}</b><br>${esc(b.t)}.<br>Fahrt ${esc(b.f)}${b.x<0?'':`<button data-g="${esc(b.id)}">In der Liste öffnen</button>`}`).openOn(K);
+  const k=feld();if(k<0)return K.closePopup();const[o,u]=oy(),q=R.project(e.latlng),cm=wert(k,(q.x-u.x)/(o.x-u.x)*N.b,(o.y-q.y)/(o.y-u.y)*N.h);L.popup({maxWidth:220}).setLatLng(e.latlng).setContent(`Neuschnee hier: ${cm<1?'unter 1':'rund '+Math.round(cm)} cm`).openOn(K)}
+function malen(){if(!K||!marken)return;marken.clearLayers();namen.clearLayers();const z=K.getZoom(),belegt=[],frei=(p,r)=>{const q=K.latLngToContainerPoint([p.lat,p.lon]);if(belegt.some(b=>Math.hypot(b.x-q.x,b.y-q.y)<r))return false;belegt.push(q);return true};
+  for(const[n,la,lo]of ORTE)L.marker([la,lo],{interactive:false,icon:L.divIcon({className:'ko',html:n,iconSize:[0,0]})}).addTo(namen);
+  for(const[i,p]of[...punkte].sort((a,b)=>b.x-a.x).entries()){const g=p.x>=0&&frei(p,24),s=g?26:p.x<0?9:12;L.marker([p.lat,p.lon],{interactive:false,keyboard:false,zIndexOffset:g?2000-i:p.x<0?-1000:0,icon:L.divIcon({className:'km '+p.k,html:g?String(p.z):'',iconSize:[s,s]})}).addTo(marken);
+    if(z>=9.5)L.marker([p.lat,p.lon],{interactive:false,icon:L.divIcon({className:'kn',html:esc(p.n),iconSize:[0,0],iconAnchor:[-s/2-3,6]})}).addTo(namen)}}
+function einpassen(){K.setMinZoom(0);const a=K.getBoundsZoom(BOX,true);K.setMinZoom(a);const v=punkte.filter(p=>p.x>=0);const u=v.length?v:punkte;if(u.length)K.fitBounds(L.latLngBounds(u.map(p=>[p.lat,p.lon])),{padding:[26,26],maxZoom:10,animate:false});nah0=K.getZoom();K.dragging.disable()}
+function modusSetzen(){const m=jetzt(),f=document.querySelector(`.kfeld[data-m=${m}]`),d=letzte[m];if(!f||!d)return;const neu=modus!==m||box.parentNode!==f;if(neu){f.append(box);box.dataset.karte=m;modus=m;K?.closePopup()}
+  if(!f.offsetWidth)return;punkte=d.p;if(tag!==d.t)K?.closePopup();tag=d.t;if(!K)bauen();const s=m+d.p.filter(p=>p.x>=0).map(p=>p.id).sort().join();K.invalidateSize({animate:false});if(neu||sicht.s!==s){sicht.s=s;einpassen()}malen();if(m==='ski'&&zeit)holen();schnee()}
+$('kopt').onclick=e=>{const b=e.target.closest('button');if(!b)return;zeit=b.dataset.n;try{localStorage.setItem('neuschnee',zeit)}catch{}if(zeit)holen();schnee()};
+addEventListener('resize',()=>{if(K)K.invalidateSize({animate:false})});
+return{zeige(m,p,t){letzte[m]={p,t};if(jetzt()===m)modusSetzen()},modus:modusSetzen}})();
